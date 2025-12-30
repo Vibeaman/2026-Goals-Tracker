@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Goals Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎯 2026 Goals Tracker</h1>
+            <p>Set your goals, track progress, and never miss a deadline</p>
+            <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">🌙</button>
+        </header>
+
+        <!-- Goal Input Form -->
+        <section class="goal-form-section">
+            <h2>Add New Goal</h2>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label for="goalTitle">Goal Title *</label>
+                    <input type="text" id="goalTitle" placeholder="e.g., Learn Spanish" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="goalDescription">Description (optional)</label>
+                    <textarea id="goalDescription" placeholder="Add details about your goal..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>To-Do Tasks</label>
+                    <div id="todoList">
+                        <div class="todo-item">
+                            <input type="text" class="todo-input" placeholder="Task 1">
+                            <button type="button" class="remove-todo">×</button>
+                        </div>
+                    </div>
+                    <button type="button" id="addTodoBtn" class="btn-secondary">+ Add Task</button>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="timeframe">Timeframe *</label>
+                        <select id="timeframe" required>
+                            <option value="">Select timeframe</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="custom">Custom Date</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="customDateGroup" style="display: none;">
+                        <label for="customDate">Deadline Date</label>
+                        <input type="date" id="customDate">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Add Goal</button>
+            </form>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <h2>Your Goals</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="daily">Daily</button>
+                <button class="filter-btn" data-filter="weekly">Weekly</button>
+                <button class="filter-btn" data-filter="monthly">Monthly</button>
+                <button class="filter-btn" data-filter="custom">Custom</button>
+            </div>
+        </section>
+
+        <!-- Goals Display -->
+        <section id="goalsContainer" class="goals-container">
+            <p class="empty-state">No goals yet. Add your first goal above! 🚀</p>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
